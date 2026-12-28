@@ -6,9 +6,46 @@
 	objectVersion = 110;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		9E8CBAF930E23D64005BE641 /* keyboard.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 9E8CBAF230E23D64005BE641 /* keyboard.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		9E8CBAF730E23D64005BE641 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 9E8CBAD830E23D2B005BE641 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9E8CBAF130E23D64005BE641;
+			remoteInfo = keyboard;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		9E8CBAFE30E23D64005BE641 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			dstPath = "";
+			dstSubfolder = PlugIns;
+			files = (
+				9E8CBAF930E23D64005BE641 /* keyboard.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		9E8CBAE030E23D2B005BE641 /* apos.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = apos.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		9E8CBAF230E23D64005BE641 /* keyboard.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = keyboard.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		9E8CBAFA30E23D64005BE641 /* Exceptions for "keyboard" folder in "keyboard" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 9E8CBAF130E23D64005BE641 /* keyboard */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		9E8CBAE230E23D2B005BE641 /* apos */ = {
@@ -16,10 +53,23 @@
 			path = apos;
 			sourceTree = "<group>";
 		};
+		9E8CBAF330E23D64005BE641 /* keyboard */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				9E8CBAFA30E23D64005BE641 /* Exceptions for "keyboard" folder in "keyboard" target */,
+			);
+			path = keyboard;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		9E8CBADD30E23D2B005BE641 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
+		9E8CBAEF30E23D64005BE641 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
 			);
@@ -31,6 +81,7 @@
 			isa = PBXGroup;
 			children = (
 				9E8CBAE230E23D2B005BE641 /* apos */,
+				9E8CBAF330E23D64005BE641 /* keyboard */,
 				9E8CBAE130E23D2B005BE641 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -39,6 +90,7 @@
 			isa = PBXGroup;
 			children = (
 				9E8CBAE030E23D2B005BE641 /* apos.app */,
+				9E8CBAF230E23D64005BE641 /* keyboard.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -53,8 +105,12 @@
 				9E8CBADC30E23D2B005BE641 /* Sources */,
 				9E8CBADD30E23D2B005BE641 /* Frameworks */,
 				9E8CBADE30E23D2B005BE641 /* Resources */,
+				9E8CBAFE30E23D64005BE641 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
+			);
+			dependencies = (
+				9E8CBAF830E23D64005BE641 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				9E8CBAE230E23D2B005BE641 /* apos */,
@@ -63,6 +119,24 @@
 			productName = apos;
 			productReference = 9E8CBAE030E23D2B005BE641 /* apos.app */;
 			productType = "com.apple.product-type.application";
+		};
+		9E8CBAF130E23D64005BE641 /* keyboard */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9E8CBAFB30E23D64005BE641 /* Build configuration list for PBXNativeTarget "keyboard" */;
+			buildPhases = (
+				9E8CBAEE30E23D64005BE641 /* Sources */,
+				9E8CBAEF30E23D64005BE641 /* Frameworks */,
+				9E8CBAF030E23D64005BE641 /* Resources */,
+			);
+			buildRules = (
+			);
+			fileSystemSynchronizedGroups = (
+				9E8CBAF330E23D64005BE641 /* keyboard */,
+			);
+			name = keyboard;
+			productName = keyboard;
+			productReference = 9E8CBAF230E23D64005BE641 /* keyboard.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -75,6 +149,9 @@
 				LastUpgradeCheck = 2700;
 				TargetAttributes = {
 					9E8CBADF30E23D2B005BE641 = {
+						CreatedOnToolsVersion = 27.0;
+					};
+					9E8CBAF130E23D64005BE641 = {
 						CreatedOnToolsVersion = 27.0;
 					};
 				};
@@ -94,12 +171,18 @@
 			projectRoot = "";
 			targets = (
 				9E8CBADF30E23D2B005BE641 /* apos */,
+				9E8CBAF130E23D64005BE641 /* keyboard */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		9E8CBADE30E23D2B005BE641 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+		9E8CBAF030E23D64005BE641 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
 			);
@@ -112,7 +195,20 @@
 			files = (
 			);
 		};
+		9E8CBAEE30E23D64005BE641 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		9E8CBAF830E23D64005BE641 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 9E8CBAF130E23D64005BE641 /* keyboard */;
+			targetProxy = 9E8CBAF730E23D64005BE641 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		9E8CBAE930E23D2C005BE641 /* Debug configuration for PBXProject "apos" */ = {
@@ -251,6 +347,7 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -283,6 +380,7 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -293,6 +391,62 @@
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		9E8CBAFC30E23D64005BE641 /* Debug configuration for PBXNativeTarget "keyboard" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = HRYT2ZQSJ5;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = keyboard/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = keyboard;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = id.my.tudemaha.apos.keyboard;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		9E8CBAFD30E23D64005BE641 /* Release configuration for PBXNativeTarget "keyboard" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = HRYT2ZQSJ5;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = keyboard/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = keyboard;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = id.my.tudemaha.apos.keyboard;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
@@ -316,6 +470,14 @@
 			buildConfigurations = (
 				9E8CBAEC30E23D2C005BE641 /* Debug configuration for PBXNativeTarget "apos" */,
 				9E8CBAED30E23D2C005BE641 /* Release configuration for PBXNativeTarget "apos" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		9E8CBAFB30E23D64005BE641 /* Build configuration list for PBXNativeTarget "keyboard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9E8CBAFC30E23D64005BE641 /* Debug configuration for PBXNativeTarget "keyboard" */,
+				9E8CBAFD30E23D64005BE641 /* Release configuration for PBXNativeTarget "keyboard" */,
 			);
 			defaultConfigurationName = Release;
 		};
