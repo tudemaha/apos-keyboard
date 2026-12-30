@@ -21,7 +21,14 @@ apos/
 │   └── Assets.xcassets/
 ├── keyboard/                     # Custom keyboard app extension (UIKit)
 │   ├── KeyboardViewController.swift
+│   ├── KeyboardView.swift
+│   ├── KeyboardLayout.swift
+│   ├── KeyButton.swift
+│   ├── KeyPopupView.swift
 │   └── Info.plist
+├── docs/
+│   ├── implementation-plan.md
+│   └── keyboard_mapping.yaml     # Reference key mapping (LineageOS/AOSP)
 └── apos.xcodeproj/               # Xcode project (apos & keyboard schemes)
 ```
 
@@ -50,6 +57,11 @@ xcodebuild -project apos.xcodeproj -scheme apos -destination 'generic/platform=i
 
 ## Current Status (Proof of Concept)
 
-- Basic `UIInputViewController` wired up with QWERTY, shift, symbols (`123`), comma, space, period, backspace, return, and conditional globe key (`needsInputModeSwitchKey`).
-- Currently uses a temporary SwiftUI `UIHostingController` prototype inside `KeyboardViewController.swift`; migrating the keyboard UI to pure **UIKit** is the planned direction.
-- No tests, word suggestions, haptics, or long-press popups yet.
+- Pure **UIKit** `UIInputViewController` keyboard extension with manual frame layout on a 10-unit AOSP grid.
+- **3 layers** following `docs/keyboard_mapping.yaml` (referenced from LineageOS LatinIME / AOSP):
+  - `primary` (QWERTY with shift, double-tap Caps Lock, auto-unshift, and top-row `1–0` digit hints)
+  - `symbols` (`?123`)
+  - `symbols_alternative` (`= \ <`)
+- Single reusable **key preview popup** and **long-press alternate picker** with drag-to-select and horizontal edge clamping.
+- **Continuous backspace repeat** timer and conditional globe key (`needsInputModeSwitchKey`).
+- No tests, word suggestions/toolbar strip, haptics, or non-character long-press actions (`settings`, `clipboard_paste`, `emoji`, `previous`/`next`) yet.
