@@ -56,6 +56,13 @@ class KeyboardViewController: UIInputViewController {
         updateAutoCapitalization()
     }
     
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        view.window?.gestureRecognizers?.forEach { recognizer in
+            recognizer.delaysTouchesBegan = false
+        }
+    }
+    
     override func textDidChange(_ textInput: (any UITextInput)?) {
         super.textDidChange(textInput)
         updateReturnKeyType()

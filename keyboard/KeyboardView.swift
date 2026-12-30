@@ -65,7 +65,7 @@ final class KeyboardView: UIView {
     
     override init(frame: CGRect) {
         super.init(frame: frame)
-        backgroundColor = .secondarySystemBackground
+        backgroundColor = .clear
         isMultipleTouchEnabled = false
         
         addSubview(globeButton)
