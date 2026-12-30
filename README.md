@@ -2,9 +2,6 @@
 
 **AOSP Project for iOS** — a custom iOS keyboard extension whose layout follows Android's AOSP keyboard, built with UIKit.
 
-> [!NOTE]
-> This project is currently in an early proof-of-concept stage.
-
 ## Goals
 
 - Replicate Android AOSP's keyboard layout and typing ergonomics on iOS.
@@ -55,13 +52,20 @@ apos/
 xcodebuild -project apos.xcodeproj -scheme apos -destination 'generic/platform=iOS Simulator' build
 ```
 
-## Current Status (Proof of Concept)
+## Features
 
 - Pure **UIKit** `UIInputViewController` keyboard extension with manual frame layout on a 10-unit AOSP grid.
 - **3 layers** following `docs/keyboard_mapping.yaml` (referenced from LineageOS LatinIME / AOSP):
   - `primary` (QWERTY with shift, double-tap Caps Lock, auto-unshift, and top-row `1–0` digit hints)
   - `symbols` (`?123`)
   - `symbols_alternative` (`= \ <`)
+- **Auto-capitalization** using `textDocumentProxy.autocapitalizationType` and `documentContextBeforeInput` (start of field, after newlines, and after `. ` / `! ` / `? `, without overriding Caps Lock).
 - Single reusable **key preview popup** and **long-press alternate picker** with drag-to-select and horizontal edge clamping.
 - **Continuous backspace repeat** timer and conditional globe key (`needsInputModeSwitchKey`).
-- No tests, word suggestions/toolbar strip, haptics, or non-character long-press actions (`settings`, `clipboard_paste`, `emoji`, `previous`/`next`) yet.
+
+## Planned / Not Yet Implemented
+
+- Automated tests
+- Word suggestions / toolbar strip
+- Haptic feedback
+- Non-character long-press actions (`clipboard_paste`, `emoji`)
