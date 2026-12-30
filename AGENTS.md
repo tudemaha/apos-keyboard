@@ -5,15 +5,20 @@ Guidance for AI coding agents working in the `apos` repository.
 ## Project Overview
 
 - **apos** (AOSP Project for iOS) is an early **proof-of-concept** custom iOS keyboard extension whose layout follows Android's AOSP keyboard.
-- **Tech stack direction**: Build the **keyboard extension with UIKit** (`UIInputViewController`). Do not introduce new SwiftUI views into the `keyboard` target; migrate existing SwiftUI prototype code in `keyboard/KeyboardViewController.swift` toward UIKit when asked to work on the keyboard UI.
+- **Tech stack direction**: Build the **keyboard extension with pure UIKit** (`UIInputViewController`). Do not introduce SwiftUI views into the `keyboard` target.
 - The host app (`apos/`) is a minimal SwiftUI app required to package the extension.
 
 ## Repository Layout
 
 - `apos/` — Host app target (`apos`, bundle ID `id.my.tudemaha.apos`).
 - `keyboard/` — Keyboard app extension target (`keyboard`, bundle ID `id.my.tudemaha.apos.keyboard`).
-  - `keyboard/KeyboardViewController.swift` — Extension principal class (`KeyboardViewController: UIInputViewController`).
+  - `keyboard/KeyboardViewController.swift` — Extension principal class (`KeyboardViewController: UIInputViewController`); hosts `KeyboardView` and connects `textDocumentProxy` and `needsInputModeSwitchKey`.
+  - `keyboard/KeyboardLayout.swift` — Pure data definitions (`KeyboardMode`, `ShiftState`, `KeyStyle`, `KeyAction`, `KeyDefinition`) and 3-layer AOSP/LineageOS layout builders (`primary`, `symbols`, `symbols_alternative`).
+  - `keyboard/KeyButton.swift` — Reusable UIKit key view (`isUserInteractionEnabled = false`, updated in place on shift/highlight changes).
+  - `keyboard/KeyPopupView.swift` — Single reusable overlay for key preview balloons and horizontal long-press pickers with drag-to-select.
+  - `keyboard/KeyboardView.swift` — Main UIKit keyboard view handling manual frame layout, centralized touch tracking, shift/caps-lock, long-press timer, backspace repeat timer, and the dedicated globe `UIButton`.
   - `keyboard/Info.plist` — Extension metadata (`com.apple.keyboard-service`, `RequestsOpenAccess = false`).
+- `docs/` — Project documentation, including `docs/implementation-plan.md` and `docs/keyboard_mapping.yaml` (source reference for key labels, hints, and long-press options).
 - `apos.xcodeproj/` — Uses **Xcode file-system synchronized root groups** (`PBXFileSystemSynchronizedRootGroup`) for both `apos/` and `keyboard/`. Adding or removing Swift files in those folders automatically updates Xcode targets—avoid hand-editing `project.pbxproj` unless changing build settings or exception sets (e.g. `Info.plist`).
 
 ## Build Settings & Constraints

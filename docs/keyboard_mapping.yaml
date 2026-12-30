@@ -1,0 +1,210 @@
+primary:
+  - - label: q
+      hint: "1"
+      long_press: ["1"]
+    - label: w
+      hint: "2"
+      long_press: ["2"]
+    - label: e
+      hint: "3"
+      long_press: ["3", "é", "è", "ê", "ë", "ē"]
+    - label: r
+      hint: "4"
+      long_press: ["4"]
+    - label: t
+      hint: "5"
+      long_press: ["5"]
+    - label: y
+      hint: "6"
+      long_press: ["6"]
+    - label: u
+      hint: "7"
+      long_press: ["7", "ú", "û", "ü", "ù", "ū"]
+    - label: i
+      hint: "8"
+      long_press: ["8", "í", "î", "ï", "ī", "ì"]
+    - label: o
+      hint: "9"
+      long_press: ["9", "ó", "ô", "ö", "ò", "œ", "ø", "ō", "õ"]
+    - label: p
+      hint: "0"
+      long_press: ["0"]
+
+  - - label: a
+      hint: "@"
+      long_press: ["@", "à", "á", "â", "ä", "æ", "ã", "å", "ā"]
+    - label: s
+      hint: "#"
+      long_press: ["#", "ß"]
+    - label: d
+      hint: "$"
+      long_press: ["$"]
+    - label: f
+      hint: "%"
+      long_press: ["%"]
+    - label: g
+      hint: "&"
+      long_press: ["&"]
+    - label: h
+      hint: "-"
+      long_press: ["-"]
+    - label: j
+      hint: "+"
+      long_press: ["+"]
+    - label: k
+      hint: "("
+      long_press: ["("]
+    - label: l
+      hint: ")"
+      long_press: [")"]
+
+  - - label: shift
+      long_press: ["capslock"]
+    - label: z
+      hint: "*"
+      long_press: ["*"]
+    - label: x
+      hint: "\""
+      long_press: ["\""]
+    - label: c
+      hint: "'"
+      long_press: ["'", "ç"]
+    - label: v
+      hint: ":"
+      long_press: [":"]
+    - label: b
+      hint: ";"
+      long_press: [";"]
+    - label: n
+      hint: "!"
+      long_press: ["!", "ñ"]
+    - label: m
+      hint: "?"
+      long_press: ["?"]
+    - label: delete
+
+  - - label: "?123"
+    - label: ","
+      long_press: ["settings", "clipboard_paste"]
+    - label: space
+    - label: "."
+      long_press: [",", "?", "!", "#", ")", "(", "/", ";", "'", "@", ":", "-", "\"", "+", "%", "&"]
+    - label: enter
+      long_press: ["emoji", "previous", "next"]
+
+symbols:
+  - - label: "1"
+      hint: "!"
+      long_press: ["¹", "½", "⅓", "¼", "⅛"]
+    - label: "2"
+      hint: "@"
+      long_press: ["²", "⅔"]
+    - label: "3"
+      hint: "#"
+      long_press: ["³", "¾", "⅜"]
+    - label: "4"
+      hint: "$"
+      long_press: ["⁴"]
+    - label: "5"
+      hint: "%"
+      long_press: ["⅝"]
+    - label: "6"
+      hint: "^"
+    - label: "7"
+      hint: "&"
+      long_press: ["⅞"]
+    - label: "8"
+      hint: "*"
+    - label: "9"
+      hint: "("
+    - label: "0"
+      hint: ")"
+      long_press: ["ⁿ", "∅"]
+
+  - - label: "@"
+    - label: "#"
+    - label: "$"
+      long_press: ["¢", "£", "€", "¥", "₱"]
+    - label: "_"
+    - label: "&"
+    - label: "-"
+      long_press: ["_", "–", "—", "·"]
+    - label: "+"
+      long_press: ["±"]
+    - label: "("
+      long_press: ["<", "{", "["]
+    - label: ")"
+      long_press: [">", "}", "]"]
+    - label: "/"
+
+  - - label: "= \\ <"
+    - label: "*"
+      long_press: ["†", "‡", "★"]
+    - label: "\""
+      long_press: ["„", "“", "”", "«", "»"]
+    - label: "'"
+      long_press: ["‚", "‘", "’", "‹", "›"]
+    - label: ":"
+    - label: ";"
+    - label: "!"
+      long_press: ["¡"]
+    - label: "?"
+      long_press: ["¿"]
+    - label: delete
+
+  - - label: "ABC"
+    - label: ","
+    - label: space
+    - label: "."
+      long_press: ["…"]
+    - label: enter
+      long_press: ["emoji", "previous", "next"]
+
+symbols_alternative:
+  - - label: "~"
+    - label: "`"
+    - label: "|"
+    - label: "•"
+      long_press: ["♪", "♥", "♠", "♦", "♣"]
+    - label: "√"
+    - label: "π"
+      long_press: ["Π"]
+    - label: "÷"
+    - label: "×"
+    - label: "¶"
+      long_press: ["§"]
+    - label: "∆"
+
+  - - label: "£"
+    - label: "¢"
+    - label: "€"
+    - label: "¥"
+    - label: "^"
+      long_press: ["↑", "↓", "←", "→"]
+    - label: "°"
+      long_press: ["′", "″"]
+    - label: "="
+      long_press: ["≠", "≈", "∞"]
+    - label: "{"
+    - label: "}"
+    - label: "\\"
+
+  - - label: "?123"
+    - label: "%"
+      long_press: ["‰"]
+    - label: "©"
+    - label: "®"
+    - label: "™"
+    - label: "℅"
+    - label: "["
+    - label: "]"
+    - label: delete
+
+  - - label: "ABC"
+    - label: "<"
+      long_press: ["‹", "≤", "«"]
+    - label: space
+    - label: ">"
+      long_press: ["›", "≥", "»"]
+    - label: enter
+      long_press: ["emoji", "previous", "next"]
