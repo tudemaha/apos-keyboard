@@ -9,7 +9,7 @@ import UIKit
 
 @MainActor
 final class KeyboardView: UIView {
-    static let topPadding: CGFloat = 32
+    static let topPadding: CGFloat = 46
     static let rowHeight: CGFloat = 54
     static let preferredHeight: CGFloat = topPadding + (rowHeight * 4)
     

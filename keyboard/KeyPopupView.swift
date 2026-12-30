@@ -22,8 +22,8 @@ final class KeyPopupView: UIView {
     private var selectedIndex: Int = 0
     
     private let optionWidth: CGFloat = 34
-    private let pickerHeight: CGFloat = 44
-    private let previewHeight: CGFloat = 46
+    private let pickerHeight: CGFloat = 54
+    private let previewHeight: CGFloat = 54
     
     var isShowingPicker: Bool {
         if case .picker = mode { return true }
