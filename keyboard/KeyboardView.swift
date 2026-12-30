@@ -364,4 +364,12 @@ final class KeyboardView: UIView {
         backspaceRepeatTimer?.invalidate()
         backspaceRepeatTimer = nil
     }
+    
+    func setAutoShift(_ shouldShift: Bool) {
+        guard mode == .letters, shiftState != .capsLock else { return }
+        let target: ShiftState = shouldShift ? .on : .off
+        guard shiftState != target else { return }
+        shiftState = target
+        refreshKeyAppearances()
+    }
 }

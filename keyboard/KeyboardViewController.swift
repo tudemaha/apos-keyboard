@@ -16,9 +16,11 @@ class KeyboardViewController: UIInputViewController {
         keyboardView.translatesAutoresizingMaskIntoConstraints = false
         keyboardView.onInsertText = { [weak self] text in
             self?.textDocumentProxy.insertText(text)
+            self?.updateAutoCapitalization()
         }
         keyboardView.onDeleteBackward = { [weak self] in
             self?.textDocumentProxy.deleteBackward()
+            self?.updateAutoCapitalization()
         }
         keyboardView.globeButton
             .addTarget(
@@ -51,14 +53,50 @@ class KeyboardViewController: UIInputViewController {
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         updateReturnKeyType()
+        updateAutoCapitalization()
     }
     
     override func textDidChange(_ textInput: (any UITextInput)?) {
         super.textDidChange(textInput)
         updateReturnKeyType()
+        updateAutoCapitalization()
     }
     
     private func updateReturnKeyType() {
         keyboardView.returnKeyType = textDocumentProxy.returnKeyType ?? .default
+    }
+    
+    private func shouldAutoCapitalize() -> Bool {
+        let type = textDocumentProxy.autocapitalizationType ?? .sentences
+        let before = textDocumentProxy.documentContextBeforeInput ?? ""
+        
+        switch type {
+        case .none:
+            return false
+        case .allCharacters:
+            return true
+        case .words:
+            return before.isEmpty || before.last?.isWhitespace == true
+        case .sentences:
+            if before.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                return true
+            }
+            if before.hasSuffix("\n") {
+                return true
+            }
+            if before.last?.isWhitespace == true {
+                let trimmed = before.trimmingCharacters(in: .whitespaces)
+                if let last = trimmed.last, ".!?".contains(last) {
+                    return true
+                }
+            }
+            return false
+        @unknown default:
+            return false
+        }
+    }
+    
+    private func updateAutoCapitalization() {
+        keyboardView.setAutoShift(shouldAutoCapitalize())
     }
 }
