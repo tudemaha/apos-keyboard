@@ -46,6 +46,12 @@ final class KeyboardView: UIView {
             rebuildKeys()
         }
     }
+    var returnKeyType: UIReturnKeyType = .default {
+        didSet {
+            guard oldValue != returnKeyType else { return }
+            refreshKeyAppearances()
+        }
+    }
     
     private var rowDefinitions: [[KeyDefinition]] = []
     private var rowButtons: [[KeyButton]] = []
@@ -104,6 +110,7 @@ final class KeyboardView: UIView {
                     .update(
                         definition: definition,
                         shiftState: shiftState,
+                        returnKeyType: returnKeyType,
                         isHighlighted: false
                     )
                 if definition.action == .globe {
@@ -131,6 +138,7 @@ final class KeyboardView: UIView {
                 button.update(
                     definition: rowDefinitions[rowIndex][colIndex],
                     shiftState: shiftState,
+                    returnKeyType: returnKeyType,
                     isHighlighted: button === activeKey
                 )
             }

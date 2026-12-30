@@ -17,6 +17,7 @@ final class KeyButton: UIView {
     private(set) var definition: KeyDefinition
     private var shiftState: ShiftState = .off
     private var isKeyHighlighted = false
+    private var returnKeyType: UIReturnKeyType = .default
     
     init(definition: KeyDefinition) {
         self.definition = definition
@@ -77,10 +78,12 @@ final class KeyButton: UIView {
     func update(
         definition: KeyDefinition,
         shiftState: ShiftState,
+        returnKeyType: UIReturnKeyType = .default,
         isHighlighted: Bool
     ) {
         self.definition = definition
         self.shiftState = shiftState
+        self.returnKeyType = returnKeyType
         self.isKeyHighlighted = isHighlighted
         applyAppearance()
         setNeedsLayout()
@@ -113,7 +116,9 @@ final class KeyButton: UIView {
             titleLabel.isHidden = true
             hintLabel.isHidden = true
             iconView.isHidden = false
-            iconView.image = UIImage(systemName: "return")
+            iconView.image = UIImage(
+                systemName: returnKeySymbolName(for: returnKeyType)
+            )
             
         case .modeSwitch:
             titleLabel.isHidden = false
@@ -163,6 +168,25 @@ final class KeyButton: UIView {
                 : .systemBlue
             titleLabel.textColor = .white
             iconView.tintColor = .white
+        }
+    }
+    
+    private func returnKeySymbolName(for type: UIReturnKeyType) -> String {
+        switch type {
+        case .search, .google, .yahoo:
+            return "magnifyingglass"
+        case .go, .route, .join:
+            return "arrow.right"
+        case .send:
+            return "paperplane.fill"
+        case .next:
+            return "arrow.right.to.line"
+        case .done:
+            return "checkmark"
+        case .default, .continue, .emergencyCall:
+            return "return"
+        @unknown default:
+            return "return"
         }
     }
 }

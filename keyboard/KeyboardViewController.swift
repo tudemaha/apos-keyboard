@@ -47,4 +47,18 @@ class KeyboardViewController: UIInputViewController {
         super.viewWillLayoutSubviews()
         keyboardView.needsGlobe = needsInputModeSwitchKey
     }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        updateReturnKeyType()
+    }
+    
+    override func textDidChange(_ textInput: (any UITextInput)?) {
+        super.textDidChange(textInput)
+        updateReturnKeyType()
+    }
+    
+    private func updateReturnKeyType() {
+        keyboardView.returnKeyType = textDocumentProxy.returnKeyType ?? .default
+    }
 }
