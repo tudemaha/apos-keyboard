@@ -57,7 +57,9 @@ final class KeyboardView: UIView {
     private var rowButtons: [[KeyButton]] = []
     private let popupView = KeyPopupView()
     
-    private var activeKey: KeyButton?
+    private var activeTouches: [UITouch: KeyButton] = [:]
+    private var longPressTouch: UITouch?
+    private var backspaceTouch: UITouch?
     private var lastShiftTapTime: TimeInterval = 0
     private var longPressTimer: Timer?
     private var backspaceDelayTimer: Timer?
@@ -66,7 +68,7 @@ final class KeyboardView: UIView {
     override init(frame: CGRect) {
         super.init(frame: frame)
         backgroundColor = .clear
-        isMultipleTouchEnabled = false
+        isMultipleTouchEnabled = true
         
         addSubview(globeButton)
         addSubview(popupView)
@@ -139,7 +141,7 @@ final class KeyboardView: UIView {
                     definition: rowDefinitions[rowIndex][colIndex],
                     shiftState: shiftState,
                     returnKeyType: returnKeyType,
-                    isHighlighted: button === activeKey
+                    isHighlighted: isKeyHighlighted(button)
                 )
             }
         }
@@ -178,56 +180,56 @@ final class KeyboardView: UIView {
     
     // MARK: Touch handling
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
-        guard let point = touches.first?.location(in: self),
-              let key = keyButton(at: point) else {
-            return
+        for touch in touches {
+            let point = touch.location(in: self)
+            guard let key = keyButton(at: point) else { continue }
+            activateKey(key, for: touch)
         }
-        activateKey(key)
     }
     
     override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
-        guard let point = touches.first?.location(in: self) else { return }
-        
-        if popupView.isShowingPicker {
-            popupView.updateSelection(at: point)
-            return
-        }
-        
-        guard let current = activeKey, current.definition.action != .backspace else { return }
-        if let newKey = keyButton(at: point), newKey !== current {
-            deactivateCurrentKey()
-            activateKey(newKey)
+        for touch in touches {
+            let point = touch.location(in: self)
+            
+            if touch === longPressTouch, popupView.isShowingPicker {
+                popupView.updateSelection(at: point)
+                continue
+            }
+            
+            guard let current = activeTouches[touch], current.definition.action != .backspace else {
+                continue
+            }
+            
+            if let newKey = keyButton(at: point), newKey !== current {
+                deactivateKey(for: touch)
+                activateKey(newKey, for: touch)
+            }
         }
     }
     
     override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
-        defer {
-            cancelTimers()
-            activeKey?.setHighlighted(false)
-            activeKey = nil
-            popupView.hide()
+        for touch in touches {
+            guard let key = activeTouches[touch] else { continue }
+            
+            let isPickerOwner = (touch === longPressTouch)
+            let selectedOption = (isPickerOwner && popupView.isShowingPicker)
+                ? popupView.selectedOption
+                : nil
+            
+            deactivateKey(for: touch)
+            
+            if let selected = selectedOption {
+                insertCharacterAndUpdateShift(selected)
+            } else if key.definition.action != .backspace {
+                performAction(key.definition.action)
+            }
         }
-        
-        guard let key = activeKey else { return }
-        
-        if popupView.isShowingPicker, let selected = popupView.selectedOption {
-            insertCharacterAndUpdateShift(selected)
-            return
-        }
-        
-        if key.definition.action == .backspace {
-            return
-        }
-        
-        performAction(key.definition.action)
     }
     
-    override func touchesCancelled( _ touches: Set<UITouch>, with event: UIEvent?
-    ) {
-        cancelTimers()
-        activeKey?.setHighlighted(false)
-        activeKey = nil
-        popupView.hide()
+    override func touchesCancelled( _ touches: Set<UITouch>, with event: UIEvent?) {
+        for touch in touches {
+            deactivateKey(for: touch)
+        }
     }
     
     // MARK: Key activation & action
@@ -243,17 +245,20 @@ final class KeyboardView: UIView {
         return nil
     }
     
-    private func activateKey(_ key: KeyButton) {
-        activeKey = key
+    private func activateKey(_ key: KeyButton, for touch: UITouch) {
+        activeTouches[touch] = key
         key.setHighlighted(true)
         
         let definition = key.definition
         if definition.action == .backspace {
+            backspaceTouch = touch
             onDeleteBackward?()
             startBackspaceRepeat()
             return
         }
         
+        cancelLongPressTimer()
+        longPressTouch = touch
         if definition.showsPopup {
             popupView
                 .showPreview(
@@ -261,18 +266,29 @@ final class KeyboardView: UIView {
                     anchorFrame: key.frame,
                     containerBounds: bounds
                 )
+        } else {
+            popupView.hide()
         }
         
         if !definition.longPressOptions.isEmpty {
-            startLongPressTimer(for: key)
+            startLongPressTimer(for: key, touch: touch)
         }
     }
     
-    private func deactivateCurrentKey() {
-        cancelTimers()
-        activeKey?.setHighlighted(false)
-        activeKey = nil
-        popupView.hide()
+    private func deactivateKey(for touch: UITouch) {
+        guard let key = activeTouches.removeValue(forKey: touch) else { return }
+        key.setHighlighted(isKeyHighlighted(key))
+        
+        if touch === longPressTouch {
+            cancelLongPressTimer()
+            longPressTouch = nil
+            popupView.hide()
+        }
+        
+        if touch === backspaceTouch {
+            cancelBackspaceTimers()
+            backspaceTouch = nil
+        }
     }
     
     private func performAction(_ action: KeyAction) {
@@ -321,13 +337,19 @@ final class KeyboardView: UIView {
         refreshKeyAppearances()
     }
     
+    private func isKeyHighlighted(_ button: KeyButton) -> Bool {
+        activeTouches.values.contains { $0 === button }
+    }
+    
     // MARK: Timers
-    private func startLongPressTimer(for key: KeyButton) {
+    private func startLongPressTimer(for key: KeyButton, touch: UITouch) {
         longPressTimer?.invalidate()
         longPressTimer = Timer
-            .scheduledTimer(withTimeInterval: 0.35, repeats: false) { [weak self, weak key] _ in
+            .scheduledTimer(withTimeInterval: 0.35, repeats: false) { [weak self, weak key, weak touch] _ in
                 MainActor.assumeIsolated {
-                    guard let self, let key, self.activeKey === key else { return }
+                    guard let self, let key, let touch,
+                            self.longPressTouch === touch,
+                            self.activeTouches[touch] === key else { return }
                     self.popupView
                         .showOptions(
                             key.definition.longPressOptions,
@@ -339,13 +361,13 @@ final class KeyboardView: UIView {
     }
     
     private func startBackspaceRepeat() {
-        backspaceDelayTimer?.invalidate()
-        backspaceRepeatTimer?.invalidate()
+        cancelBackspaceTimers()
         
         backspaceDelayTimer = Timer
             .scheduledTimer(withTimeInterval: 0.4, repeats: false) { [weak self] _ in
                 MainActor.assumeIsolated {
-                    guard let self, self.activeKey?.definition.action == .backspace else { return }
+                    guard let self, let touch = self.backspaceTouch,
+                            self.activeTouches[touch]?.definition.action == .backspace else { return }
                     self.backspaceRepeatTimer = Timer
                         .scheduledTimer(withTimeInterval: 0.08, repeats: true) { [weak self] _ in
                             MainActor.assumeIsolated {
@@ -356,13 +378,21 @@ final class KeyboardView: UIView {
             }
     }
     
-    private func cancelTimers() {
+    private func cancelLongPressTimer() {
         longPressTimer?.invalidate()
         longPressTimer = nil
+    }
+    
+    private func cancelBackspaceTimers() {
         backspaceDelayTimer?.invalidate()
         backspaceDelayTimer = nil
         backspaceRepeatTimer?.invalidate()
         backspaceRepeatTimer = nil
+    }
+    
+    private func cancelTimers() {
+        cancelLongPressTimer()
+        cancelBackspaceTimers()
     }
     
     func setAutoShift(_ shouldShift: Bool) {
