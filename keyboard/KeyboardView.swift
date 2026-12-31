@@ -37,6 +37,7 @@ final class KeyboardView: UIView {
         button.isHidden = true
         return button
     }()
+    let toolbarView = KeyboardToolbarView()
     
     private(set) var mode: KeyboardMode = .letters
     private(set) var shiftState: ShiftState = .off
@@ -70,6 +71,7 @@ final class KeyboardView: UIView {
         backgroundColor = .clear
         isMultipleTouchEnabled = true
         
+        addSubview(toolbarView)
         addSubview(globeButton)
         addSubview(popupView)
         rebuildKeys()
@@ -150,6 +152,8 @@ final class KeyboardView: UIView {
     override func layoutSubviews() {
         super.layoutSubviews()
         let unit = bounds.width / KeyboardLayout.standardUnitsPerRow
+        
+        toolbarView.frame = CGRect(x: 0, y: 0, width: bounds.width, height: Self.topPadding)
         
         for (rowIndex, buttons) in rowButtons.enumerated() {
             let totalWeight = buttons.reduce(CGFloat(0)) {

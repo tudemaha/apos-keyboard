@@ -28,6 +28,15 @@ class KeyboardViewController: UIInputViewController {
                 action: #selector(handleInputModeList(from:with:)),
                 for: .allTouchEvents
             )
+        keyboardView.toolbarView.onMoveCursorLeft = { [weak self] in
+            self?.textDocumentProxy.adjustTextPosition(byCharacterOffset: -1)
+        }
+        keyboardView.toolbarView.onMoveCursorRight = { [weak self] in
+            self?.textDocumentProxy.adjustTextPosition(byCharacterOffset: 1)
+        }
+        keyboardView.toolbarView.onDismiss = { [weak self] in
+            self?.dismissKeyboard()
+        }
         
         view.addSubview(keyboardView)
         
