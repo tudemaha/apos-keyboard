@@ -93,3 +93,14 @@ xcodebuild -project apos.xcodeproj -scheme apos -destination 'generic/platform=i
 ## Not Implemented
 
 - Backspace acceleration
+
+## License
+
+This project is licensed under the **Apache License 2.0** — see [LICENSE](LICENSE) for details.
+
+## Attribution & Disclaimer
+
+- Keyboard layout and symbol/long-press mappings (`docs/keyboard_mapping.yaml`) are inspired by and referenced from:
+  - **Android Open Source Project (AOSP)** [`platform/packages/inputmethods/LatinIME`](https://android.googlesource.com/platform/packages/inputmethods/LatinIME) (Apache License 2.0)
+  - **LineageOS** [`android_packages_inputmethods_LatinIME`](https://github.com/LineageOS/android_packages_inputmethods_LatinIME) (Apache License 2.0)
+- **APOS Keyboard** is an independent project and is **not affiliated with, endorsed by, or sponsored by Google LLC, AOSP, or LineageOS**. "Android" is a trademark of Google LLC.
