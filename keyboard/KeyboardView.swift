@@ -246,6 +246,10 @@ final class KeyboardView: UIView {
     }
     
     private func activateKey(_ key: KeyButton, for touch: UITouch) {
+        if key.definition.action != .backspace {
+            commitEarlierCharacterTouches(excluding: touch)
+        }
+        
         activeTouches[touch] = key
         key.setHighlighted(true)
         
@@ -339,6 +343,20 @@ final class KeyboardView: UIView {
     
     private func isKeyHighlighted(_ button: KeyButton) -> Bool {
         activeTouches.values.contains { $0 === button }
+    }
+    
+    private func commitEarlierCharacterTouches(excluding newTouch: UITouch) {
+        let earlierTouches = activeTouches.filter { existingTouch, existingKey in
+            existingTouch !== newTouch
+            && existingKey.definition.action != .backspace
+            && existingKey.definition.action != .shift
+            && !(existingTouch === longPressTouch && popupView.isShowingPicker)
+        }
+        
+        for (existingTouch, existingKey) in earlierTouches {
+            deactivateKey(for: existingTouch)
+            performAction(existingKey.definition.action)
+        }
     }
     
     // MARK: Timers
