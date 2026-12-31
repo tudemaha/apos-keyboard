@@ -1,6 +1,8 @@
-# apos
+# APOS Keyboard
 
-**AOSP Project for iOS** — a custom iOS keyboard extension whose layout follows Android's AOSP keyboard, built with UIKit.
+APOS stands for **AOSP Project for iOS**.
+
+APOS Keyboard — a custom iOS keyboard extension whose layout follows Android's AOSP keyboard, built with UIKit.
 
 ## Goals
 
@@ -19,10 +21,13 @@ apos/
 ├── keyboard/                     # Custom keyboard app extension (UIKit)
 │   ├── KeyboardViewController.swift
 │   ├── KeyboardView.swift
+│   ├── KeyboardToolbarView.swift
 │   ├── KeyboardLayout.swift
 │   ├── KeyButton.swift
 │   ├── KeyPopupView.swift
 │   └── Info.plist
+├── keyboardTest/                 # Unit tests for layout logic (XCTest)
+│   └── KeyboardLayoutTests.swift
 ├── docs/
 │   ├── implementation-plan.md
 │   └── keyboard_mapping.yaml     # Reference key mapping (LineageOS/AOSP)
@@ -36,14 +41,14 @@ apos/
 
 ### Requirements
 
-- Xcode (project created on Xcode 17 / `IPHONEOS_DEPLOYMENT_TARGET = 17.6`)
+- Xcode (project created on Xcode 27 / `IPHONEOS_DEPLOYMENT_TARGET = 17.6`)
 - iOS Simulator or a physical iOS device (iPhone / iPad)
 
 ### Running
 
 1. Open `apos.xcodeproj` in Xcode.
 2. Select the **`apos`** scheme and run it on a simulator or device.
-3. Enable the keyboard in **Settings → General → Keyboard → Keyboards → Add New Keyboard... → apos / keyboard**.
+3. Enable the keyboard in **Settings → General → Keyboard → Keyboards → Add New Keyboard... → APOS Keyboard** (or via **Open Settings** inside the app).
 4. Switch to it using the globe key (🌐) in any text input field.
 
 ### Building from CLI
@@ -54,18 +59,37 @@ xcodebuild -project apos.xcodeproj -scheme apos -destination 'generic/platform=i
 
 ## Features
 
-- Pure **UIKit** `UIInputViewController` keyboard extension with manual frame layout on a 10-unit AOSP grid.
+- Pure **UIKit** `UIInputViewController` keyboard extension with manual frame layout on a 10-unit AOSP grid and transparent background matching the system keyboard backdrop (including iOS 26+ rounded chrome).
 - **3 layers** following `docs/keyboard_mapping.yaml` (referenced from LineageOS LatinIME / AOSP):
   - `primary` (QWERTY with shift, double-tap Caps Lock, auto-unshift, and top-row `1–0` digit hints)
   - `symbols` (`?123`)
-  - `symbols_alternative` (`= \ <`)
+  - `symbols_alternative` (`=\<`)
+- **Multi-touch tracking** with commit-on-next-touch to preserve typing order during fast two-thumb typing, plus `delaysTouchesBegan = false` for reliable edge-key (`q`, `a`, `p`, `⌫`) feedback.
 - **Auto-capitalization** using `textDocumentProxy.autocapitalizationType` and `documentContextBeforeInput` (start of field, after newlines, and after `. ` / `! ` / `? `, without overriding Caps Lock).
+- **Dynamic Return key icon** reflecting `textDocumentProxy.returnKeyType` (`search`, `send`, `go`, `done`, `next`, `default`).
+- **Toolbar strip** (`KeyboardToolbarView`) with cursor left/right buttons and keyboard dismiss, reserving top headroom so top-row popups float cleanly inside bounds.
 - Single reusable **key preview popup** and **long-press alternate picker** with drag-to-select and horizontal edge clamping.
 - **Continuous backspace repeat** timer and conditional globe key (`needsInputModeSwitchKey`).
+- **Host app setup & playground** (`apos/ContentView.swift`) with Settings shortcut, multiline typing area, and Return key test fields.
+- **Unit tests** (`keyboardTest/KeyboardLayoutTests.swift`) verifying 10-unit grid alignment, shift state, globe key visibility, mode switching, and popup flags.
 
 ## Planned / Not Yet Implemented
 
-- Automated tests
-- Word suggestions / toolbar strip
-- Haptic feedback
-- Non-character long-press actions (`clipboard_paste`, `emoji`)
+- [x] Pure UIKit 3-layer AOSP/LineageOS keyboard layout
+- [x] Multi-touch tracking & typing-order commit
+- [x] Auto-capitalization (`textDocumentProxy` context)
+- [x] Dynamic Return key icon (`returnKeyType`)
+- [x] Key preview popup & long-press alternate picker
+- [x] Toolbar strip (cursor left/right & dismiss)
+- [x] Continuous backspace repeat
+- [x] Host app setup guide & typing playground
+- [x] Unit tests (`keyboardTest`)
+- [ ] Word suggestions strip
+- [ ] Spacebar swipe cursor control
+- [ ] Double-space to period (`. `)
+- [ ] Typing sound & haptic feedback (requires Full Access + App Group)
+- [ ] `clipboard_paste` and `emoji`
+
+## Not Implemented
+
+- Backspace acceleration

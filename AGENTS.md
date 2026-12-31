@@ -10,14 +10,18 @@ Guidance for AI coding agents working in the `apos` repository.
 
 ## Repository Layout
 
-- `apos/` — Host app target (`apos`, bundle ID `id.my.tudemaha.apos`).
-- `keyboard/` — Keyboard app extension target (`keyboard`, bundle ID `id.my.tudemaha.apos.keyboard`).
-  - `keyboard/KeyboardViewController.swift` — Extension principal class (`KeyboardViewController: UIInputViewController`); hosts `KeyboardView`, connects `textDocumentProxy` and `needsInputModeSwitchKey`, and manages context-aware auto-capitalization.
-  - `keyboard/KeyboardLayout.swift` — Pure data definitions (`KeyboardMode`, `ShiftState`, `KeyStyle`, `KeyAction`, `KeyDefinition`) and 3-layer AOSP/LineageOS layout builders (`primary`, `symbols`, `symbols_alternative`).
-  - `keyboard/KeyButton.swift` — Reusable UIKit key view (`isUserInteractionEnabled = false`, updated in place on shift/highlight changes).
+- `apos/` — Host app target (`apos`, bundle ID `id.my.tudemaha.apos`, display name `APOS Keyboard`).
+  - `apos/ContentView.swift` — SwiftUI setup guide (`Open Settings`), multiline typing playground, and `submitLabel` Return key test fields.
+- `keyboard/` — Keyboard app extension target (`keyboard`, bundle ID `id.my.tudemaha.apos.keyboard`, display name `APOS Keyboard`).
+  - `keyboard/KeyboardViewController.swift` — Extension principal class (`KeyboardViewController: UIInputViewController`); hosts `KeyboardView`, connects `textDocumentProxy`, `needsInputModeSwitchKey`, `dismissKeyboard()`, edge-touch delay override (`delaysTouchesBegan = false`), dynamic `returnKeyType`, and context-aware auto-capitalization.
+  - `keyboard/KeyboardLayout.swift` — Pure data definitions (`KeyboardMode`, `ShiftState`, `KeyStyle`, `KeyAction`, `KeyDefinition`) and 3-layer AOSP/LineageOS layout builders (`primary`, `symbols`, `symbols_alternative`). Also compiled into `keyboardTest`.
+  - `keyboard/KeyboardToolbarView.swift` — `UIStackView`-based top toolbar strip with cursor left/right and dismiss buttons (reserving top headroom for row 0 popups).
+  - `keyboard/KeyButton.swift` — Reusable UIKit key view (`isUserInteractionEnabled = false`, updated in place on shift/returnKeyType/highlight changes).
   - `keyboard/KeyPopupView.swift` — Single reusable overlay for key preview balloons and horizontal long-press pickers with drag-to-select.
-  - `keyboard/KeyboardView.swift` — Main UIKit keyboard view handling manual frame layout, centralized touch tracking, shift/caps-lock, `setAutoShift(_:)`, long-press timer, backspace repeat timer, and the dedicated globe `UIButton`.
+  - `keyboard/KeyboardView.swift` — Main UIKit keyboard view (`backgroundColor = .clear`) handling manual frame layout, multi-touch tracking (`activeTouches`) with commit-on-next-touch typing order, `toolbarView`, shift/caps-lock, `setAutoShift(_:)`, `returnKeyType`, long-press timer, backspace repeat timer, and the dedicated globe `UIButton`.
   - `keyboard/Info.plist` — Extension metadata (`com.apple.keyboard-service`, `RequestsOpenAccess = false`).
+- `keyboardTest/` — Unit test target (`XCTest`) testing `KeyboardLayout` directly via target membership.
+  - `keyboardTest/KeyboardLayoutTests.swift` — Tests 10-unit grid invariants, shift state, globe key presence, mode switches, and popup flags.
 - `docs/` — Project documentation, including `docs/implementation-plan.md` and `docs/keyboard_mapping.yaml` (source reference for key labels, hints, and long-press options).
 - `apos.xcodeproj/` — Uses **Xcode file-system synchronized root groups** (`PBXFileSystemSynchronizedRootGroup`) for both `apos/` and `keyboard/`. Adding or removing Swift files in those folders automatically updates Xcode targets—avoid hand-editing `project.pbxproj` unless changing build settings or exception sets (e.g. `Info.plist`).
 
@@ -50,7 +54,13 @@ Build only the keyboard extension:
 xcodebuild -project apos.xcodeproj -scheme keyboard -destination 'generic/platform=iOS Simulator' build
 ```
 
-There are currently no test targets in `apos.xcodeproj`.
+Run unit tests (requires an available iOS Simulator destination):
+
+```bash
+xcodebuild -project apos.xcodeproj -scheme keyboard -destination 'platform=iOS Simulator,name=iPhone 16' test
+```
+
+`keyboardTest` compiles `keyboard/KeyboardLayout.swift` directly via target membership.
 
 ## Working Conventions
 
