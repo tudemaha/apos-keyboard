@@ -97,6 +97,8 @@ final class KeyboardView: UIView {
             }
         }
         rowButtons.removeAll()
+        activeTouches.removeAll()
+        popupView.hide()
         
         rowDefinitions = KeyboardLayout.rows(
             mode: mode,
@@ -129,6 +131,15 @@ final class KeyboardView: UIView {
         // Always keep popupView on top of every key
         bringSubviewToFront(popupView)
         setNeedsLayout()
+    }
+    
+    func setMode(_ newMode: KeyboardMode) {
+        guard mode != newMode else { return }
+        mode = newMode
+        if mode != .letters {
+            shiftState = .off
+        }
+        rebuildKeys()
     }
     
     private func refreshKeyAppearances() {
@@ -315,7 +326,7 @@ final class KeyboardView: UIView {
                 shiftState = .off
             }
             rebuildKeys()
-        case .backspace, .globe:
+        case .backspace, .globe, .none:
             break
         }
     }

@@ -9,6 +9,7 @@ import UIKit
 
 class KeyboardViewController: UIInputViewController {
     private let keyboardView = KeyboardView()
+    private var lastKeyboardType: UIKeyboardType?
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -62,6 +63,7 @@ class KeyboardViewController: UIInputViewController {
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         updateReturnKeyType()
+        updateKeyboardType()
         updateAutoCapitalization()
     }
     
@@ -75,6 +77,7 @@ class KeyboardViewController: UIInputViewController {
     override func textDidChange(_ textInput: (any UITextInput)?) {
         super.textDidChange(textInput)
         updateReturnKeyType()
+        updateKeyboardType()
         updateAutoCapitalization()
     }
     
@@ -114,5 +117,21 @@ class KeyboardViewController: UIInputViewController {
     
     private func updateAutoCapitalization() {
         keyboardView.setAutoShift(shouldAutoCapitalize())
+    }
+    
+    private func updateKeyboardType() {
+        let type = textDocumentProxy.keyboardType ?? .default
+        let needsDecimal = (type == .decimalPad)
+        guard type != lastKeyboardType else { return }
+        lastKeyboardType = type
+        
+        switch type {
+        case .numberPad, .asciiCapableNumberPad, .phonePad, .decimalPad:
+            keyboardView.setMode(.numberPad(needsDecimal: needsDecimal))
+        case .numbersAndPunctuation:
+            keyboardView.setMode(.symbols)
+        default:
+            keyboardView.setMode(.letters)
+        }
     }
 }

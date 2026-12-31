@@ -96,6 +96,8 @@ final class KeyButton: UIView {
     }
     
     private func applyAppearance() {
+        keycapView.isHidden = (definition.action == .none)
+        
         switch definition.action {
         case .shift:
             titleLabel.isHidden = true
@@ -135,7 +137,7 @@ final class KeyButton: UIView {
             hintLabel.isHidden = (definition.hintLabel == nil)
             hintLabel.text = definition.hintLabel
             
-        case .space, .globe:
+        case .space, .globe, .none:
             titleLabel.isHidden = true
             hintLabel.isHidden = true
             iconView.isHidden = true

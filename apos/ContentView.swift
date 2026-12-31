@@ -16,6 +16,10 @@ struct ContentView: View {
     @State private var goText = ""
     @State private var doneText = ""
     @State private var nextText  = ""
+    @State private var numberPadText = ""
+    @State private var decimalPadText = ""
+    @State private var phonePadText = ""
+    @State private var numbersAndPunctuationText = ""
     
     var body: some View {
         NavigationStack {
@@ -73,6 +77,19 @@ struct ContentView: View {
                         .submitLabel(.next)
                 } header: {
                     Text("Return Key Test")
+                }
+                
+                Section {
+                    TextField("Number Pad", text: $numberPadText)
+                        .keyboardType(.numberPad)
+                    TextField("Decimal Pad", text: $decimalPadText)
+                        .keyboardType(.decimalPad)
+                    TextField("Phone Pad", text: $phonePadText)
+                        .keyboardType(.phonePad)
+                    TextField("Numbers & Punctuation", text: $numbersAndPunctuationText)
+                        .keyboardType(.numbersAndPunctuation)
+                } header: {
+                    Text("Keyboard Type Test")
                 } footer: {
                     Text("APOS runs offline with Full Access disabled. No network calls or data collections.")
                 }

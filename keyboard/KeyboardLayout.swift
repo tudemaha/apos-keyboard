@@ -22,6 +22,8 @@ enum KeyboardLayout {
             return symbolRows(needsGlobe: needsGlobe)
         case .symbolsAlt:
             return symbolAltRows(needsGlobe: needsGlobe)
+        case .numberPad(let needsDecimal):
+            return numberPadRows(needsDecimal: needsDecimal, needsGlobe: needsGlobe)
         }
     }
 
@@ -230,6 +232,73 @@ enum KeyboardLayout {
         return [row0, row1, row2, row3]
     }
 
+    // MARK: Number Rows
+    private static func numberPadRows(needsDecimal: Bool, needsGlobe: Bool) -> [[KeyDefinition]] {
+        let col = standardUnitsPerRow / 3.0
+        
+        func digitKey(_ label: String) -> KeyDefinition {
+            KeyDefinition(
+                primaryLabel: label,
+                hintLabel: nil,
+                action: .character(label),
+                widthWeight: col,
+                style: .character,
+                showsPopup: false,
+                longPressOptions: []
+            )
+        }
+        
+        let row0 = ["1", "2", "3"].map(digitKey)
+        let row1 = ["4", "5", "6"].map(digitKey)
+        let row2 = ["7", "8", "9"].map(digitKey)
+        
+        let bottomLeft: KeyDefinition
+        if needsDecimal {
+            bottomLeft = KeyDefinition(
+                primaryLabel: ".",
+                hintLabel: nil,
+                action: .character("."),
+                widthWeight: col,
+                style: .functional,
+                showsPopup: false,
+                longPressOptions: []
+            )
+        } else if needsGlobe {
+            bottomLeft = KeyDefinition(
+                primaryLabel: "",
+                hintLabel: nil,
+                action: .globe,
+                widthWeight: col,
+                style: .functional,
+                showsPopup: false,
+                longPressOptions: []
+            )
+        } else {
+            bottomLeft = KeyDefinition(
+                primaryLabel: "",
+                hintLabel: nil,
+                action: .none,
+                widthWeight: col,
+                style: .functional,
+                showsPopup: false,
+                longPressOptions: []
+            )
+        }
+        
+        let delete = KeyDefinition(
+            primaryLabel: "",
+            hintLabel: nil,
+            action: .backspace,
+            widthWeight: col,
+            style: .functional,
+            showsPopup: false,
+            longPressOptions: []
+        )
+        
+        let row3 = [bottomLeft, digitKey("0"), delete]
+        return [row0, row1, row2, row3]
+    }
+    
     // MARK: - Helpers
 
     private static func primaryLetterRow(
@@ -363,6 +432,7 @@ enum KeyboardMode: Equatable {
     case letters
     case symbols
     case symbolsAlt
+    case numberPad(needsDecimal: Bool)
 }
 
 enum ShiftState: Equatable {
@@ -386,6 +456,7 @@ enum KeyAction: Equatable {
     case space
     case returnKey
     case globe
+    case none
 }
 
 struct KeyDefinition: Equatable {

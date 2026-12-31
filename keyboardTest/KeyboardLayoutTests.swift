@@ -10,7 +10,13 @@ import XCTest
 final class KeyboardLayoutTests: XCTestCase {
     // MARK: Grid Width Invariants
     func testAllModesAlignToTenUnitGrid() {
-        let modes: [KeyboardMode] = [.letters, .symbols, .symbolsAlt]
+        let modes: [KeyboardMode] = [
+            .letters,
+            .symbols,
+            .symbolsAlt,
+            .numberPad(needsDecimal: false),
+            .numberPad(needsDecimal: true)
+        ]
         let shifts: [ShiftState] = [.off, .on, .capsLock]
         
         for mode in modes {
@@ -93,5 +99,34 @@ final class KeyboardLayoutTests: XCTestCase {
                 XCTAssertFalse(key.showsPopup, "\(key.action) should not show a preview popup")
             }
         }
+    }
+    
+    // MARK: Number Pad
+    func testNumberPadLayoutAndBottomLeftKey() {
+        let decimalRows = KeyboardLayout.rows(
+            mode: .numberPad(needsDecimal: true),
+            shiftState: .off,
+            needsGlobe: true
+        )
+        XCTAssertEqual(decimalRows[0].map(\.primaryLabel), ["1", "2", "3"])
+        XCTAssertEqual(decimalRows[1].map(\.primaryLabel), ["4", "5", "6"])
+        XCTAssertEqual(decimalRows[2].map(\.primaryLabel), ["7", "8", "9"])
+        XCTAssertEqual(decimalRows[3][0].action, .character("."))
+        XCTAssertEqual(decimalRows[3][1].action, .character("0"))
+        XCTAssertEqual(decimalRows[3][2].action, .backspace)
+        
+        let globeRows = KeyboardLayout.rows(
+            mode: .numberPad(needsDecimal: false),
+            shiftState: .off,
+            needsGlobe: true
+        )
+        XCTAssertEqual(globeRows[3][0].action, .globe)
+        
+        let emptySlotRows = KeyboardLayout.rows(
+            mode: .numberPad(needsDecimal: false),
+            shiftState: .off,
+            needsGlobe: false
+        )
+        XCTAssertEqual(emptySlotRows[3][0].action, .none)
     }
 }
